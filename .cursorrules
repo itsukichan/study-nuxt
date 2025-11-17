@@ -1,0 +1,107 @@
+# Cursor Rules for Nuxt Atomic Design Template
+
+このプロジェクトはNuxt 3 + Vue 3 + TypeScript + Tailwind CSSを使用したAtomicデザインのテンプレートプロジェクトです。
+
+## 必須ルール
+
+### TypeScriptのみ使用
+- **JavaScriptファイル（`.js`）は作成しない**
+- すべてのファイルは`.ts`または`.vue`（TypeScript）を使用
+- `any`型の使用は禁止。適切な型定義を必ず使用
+
+### Composition APIのみ
+- `<script setup>`を使用（Options APIは使用しない）
+- `defineProps<Props>()`で型定義
+- `defineEmits<{...}>()`で型定義
+- `withDefaults()`でデフォルト値を設定
+
+### Tailwind CSSのみ
+- **カスタムCSSは書かない**（`<style scoped>`は使用しない）
+- すべてのスタイリングはTailwindのユーティリティクラスを使用
+- `tailwind.config.js`で定義されたカラーを使用
+
+### Atomic Designの原則
+- **Atoms**: `components/atoms/` - 最小単位（Button, Input, Headingなど）
+- **Molecules**: `components/molecules/` - Atomsの組み合わせ（SearchForm, Cardなど）
+- **Organisms**: `components/organisms/` - 複雑なコンポーネント（Header, Footerなど）
+- **Templates**: `components/templates/` - ページレイアウト
+- **依存関係**: 上位レベルは下位レベルのみをインポート（Atoms → Molecules → Organisms → Templates）
+
+## コーディングスタイル
+
+### コンポーネント構造
+```vue
+<template>
+  <!-- テンプレート -->
+</template>
+
+<script setup lang="ts">
+// 型定義
+interface Props {
+  // ...
+}
+
+// Props定義
+const props = withDefaults(defineProps<Props>(), {
+  // デフォルト値
+})
+
+// Emits定義
+defineEmits<{
+  // ...
+}>()
+
+// ロジック
+</script>
+```
+
+### 命名規則
+- **コンポーネント**: PascalCase（`Button.vue`, `SearchForm.vue`）
+- **変数/関数**: camelCase（`inputValue`, `handleSubmit`）
+- **定数**: UPPER_SNAKE_CASE（`API_BASE_URL`）
+- **型/インターフェース**: PascalCase（`Props`, `UserData`）
+
+### インポート順序
+1. Vue関連（`ref`, `computed`など）
+2. Nuxt関連（`useRuntimeConfig`など）
+3. 型定義
+4. コンポーネント（Atoms → Molecules → Organisms → Templates）
+5. ユーティリティ関数
+
+## 禁止事項
+
+- ❌ `.js`ファイルの作成
+- ❌ `<style scoped>`でのカスタムCSS
+- ❌ Options API（`export default`）
+- ❌ `any`型の使用
+- ❌ インラインスタイル（`style=""`）
+- ❌ 上位レベルから下位レベルへの直接インポート（例: Organismsから直接Atomsをインポートせず、Molecules経由）
+
+## 推奨事項
+
+- ✅ 再利用可能なコンポーネント設計
+- ✅ 適切なエラーハンドリング
+- ✅ アクセシビリティの考慮（ARIA属性など）
+- ✅ パフォーマンス最適化（`v-if`/`v-show`の適切な使用）
+- ✅ 型安全性の確保
+- ✅ ESLint/Prettierルールの遵守
+
+## ファイル作成時のチェックリスト
+
+新しいコンポーネントを作成する際は以下を確認：
+
+1. ✅ TypeScriptを使用しているか（`.ts`または`.vue`）
+2. ✅ `<script setup>`を使用しているか
+3. ✅ PropsとEmitsに型定義があるか
+4. ✅ Tailwindクラスのみを使用しているか（カスタムCSSなし）
+5. ✅ 適切なAtomic Designレベルに配置されているか
+6. ✅ ESLintエラーがないか
+7. ✅ 未使用のインポートや変数がないか
+
+## コード生成時の注意
+
+- コンポーネントを生成する際は、必ず適切なAtomic Designレベルに配置
+- Tailwindクラスを使用し、カスタムCSSは書かない
+- TypeScriptの型定義を必ず含める
+- 再利用可能で、propsでカスタマイズできるように設計
+
